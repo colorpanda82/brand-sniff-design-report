@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report email · Brand Sniff design report</title><style>
+:root{--ink:#1D1D1F;--ink2:#424245;--muted:#6E6E73;--teal:#3A6A72;--teal-soft:#E6F0F1;--line:#E3E3E6;--page:#F5F5F7;--orange:#C2581C;--side:250px}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+body{font:16px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;color:var(--ink);background:#fff}
+a{color:var(--teal)}code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:.88em}
+.side{position:fixed;inset:0 auto 0 0;width:var(--side);background:var(--page);border-right:1px solid var(--line);padding:22px 18px;overflow:auto}
+.brand{font-weight:700;font-size:19px;letter-spacing:-.01em;text-decoration:none;color:var(--ink);display:block;margin-bottom:4px}.brand span{color:var(--teal)}
+.sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.grp{font:600 11px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:18px 0 6px}
+.side a.nav{display:block;padding:6px 10px;border-radius:8px;color:var(--ink2);text-decoration:none;font-size:14.5px}
+.side a.nav:hover{background:#ebebee}.side a.nav.on{background:var(--teal);color:#fff}
+.side .step{font:600 11px ui-monospace,Menlo,monospace;opacity:.6;margin-right:6px}
+main{margin-left:var(--side);height:100vh;display:flex;flex-direction:column}
+.top{padding:26px 34px 12px;border-bottom:1px solid var(--line)}
+.kicker{font:600 12px ui-monospace,Menlo,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 4px}
+h1{margin:0;font-size:30px;letter-spacing:-.02em;line-height:1.15}.lede{margin:6px 0 0;color:var(--ink2);max-width:70ch}
+.body{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);min-height:0}
+.body.solo{grid-template-columns:minmax(0,1fr)}
+.text{overflow:auto;padding:18px 34px 40px}.body.solo .text{max-width:980px}
+.text h2{font-size:18px;margin:22px 0 6px;letter-spacing:-.01em}.text h2:first-child{margin-top:4px}
+.text ul{padding-left:20px;margin:6px 0}.text li{margin:6px 0;color:var(--ink2)}.text li b{color:var(--ink)}
+.why{background:var(--teal-soft);border-radius:14px;padding:4px 18px 10px;margin-top:22px}.why h2{color:var(--teal)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}.toc a{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--page);text-decoration:none;color:var(--ink2)}
+.toc a:hover{background:var(--teal-soft);color:var(--teal)}
+.viewer{border-left:1px solid var(--line);background:var(--page);display:flex;flex-direction:column;min-height:0;padding:14px 18px}
+.vbar{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px}
+.vt,.dv{border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 12px;font:500 13px inherit;cursor:pointer;color:var(--ink2)}
+.vt.on,.dv.on{background:var(--teal);border-color:var(--teal);color:#fff}.dv:disabled{opacity:.35;cursor:default}
+.dev{display:flex;gap:4px}.shot{display:none}
+.frame{flex:1;min-height:0;overflow:auto;border-radius:12px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);display:flex;justify-content:center}
+.frame img{display:block;width:100%;height:auto}.frame.phone img{width:min(390px,100%)}
+.hint{font-size:12px;color:var(--muted);margin:8px 0 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin:12px 0 22px}
+.card{display:block;text-decoration:none;color:var(--ink);background:var(--page);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.card:hover{border-color:var(--teal)}.card img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;background:#fff}
+.card div{padding:10px 12px;font-weight:600;font-size:14.5px}.card small{display:block;font-weight:400;color:var(--muted);font-size:12.5px;margin-top:2px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0 4px;font-size:14px}.flow a{padding:6px 12px;border-radius:99px;background:var(--teal-soft);text-decoration:none;font-weight:600}
+.flow i{color:var(--muted);font-style:normal}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:14px 0}.stats div{font-size:13px;color:var(--muted)}.stats b{display:block;font-size:26px;color:var(--teal);letter-spacing:-.02em}
+.wl td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px;color:var(--ink2)}.wl td:first-child{white-space:nowrap}
+.wl{border-collapse:collapse;width:100%}
+.burger{display:none}
+@media (max-width:900px){
+ .side{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:14px 16px}
+ .side nav{display:none}.side.open nav{display:block}
+ .burger{display:inline-block;float:right;border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font:500 13px inherit}
+ main{margin:0;height:auto;display:block}.top{padding:18px 16px 10px}
+ .body{display:flex;flex-direction:column-reverse}.text{overflow:visible;padding:14px 16px 30px}
+ .viewer{border-left:0;border-bottom:1px solid var(--line);padding:12px}.frame{max-height:70vh}h1{font-size:24px}
+}
+</style></head><body>
+<div class="side"><button class="burger" aria-label="Menu">Menu</button><a class="brand" href="index.html">Brand<span>Sniff</span></a>
+<p class="sub">Design report · 16 Dec 2026</p><nav><a class="nav" href="index.html">Overview</a><div class="grp">The visitor's journey</div><a class="nav" href="home.html"><span class="step">01</span>Home page</a><a class="nav" href="start.html"><span class="step">02</span>Is this you?</a><a class="nav" href="waiting.html"><span class="step">03</span>Waiting page</a><a class="nav" href="report.html"><span class="step">04</span>The report</a><a class="nav on" href="email.html"><span class="step">05</span>Report email</a><div class="grp">Other screens</div><a class="nav" href="plans.html">Plans</a><a class="nav" href="limit.html">Free report used</a><a class="nav" href="edge.html">Empty, failed, 404</a><a class="nav" href="sitewide.html">Across the site</a><div class="grp">Decisions and questions</div><a class="nav" href="decisions.html">Why we chose what we chose</a><a class="nav" href="wording.html">New wording to approve</a><a class="nav" href="open.html">Open questions</a></nav></div>
+<main><div class="top"><p class="kicker">Screen</p><h1>Report email</h1><p class="lede">Sent when the report is ready, to the address given on the form. Shown for each result, in light and dark mode.</p></div>
+<div class="body"><div class="text"><h2 id="s0">The report email</h2><ul><li>The email follows the approved v1 design: case line, headline, rivals, investigator&#x27;s note, the first three fixes and the sign-off.</li><li>The header has the BrandSniff wordmark at the top right and one large Captain Sniff per result. When losing he has his nose to the ground. When never named he lies flat, chin on his paws. When winning he sits up, happy, with the gold rosette.</li><li>The subject leads with the same words as the page headline, and the headline number takes the result colour.</li><li>The investigator&#x27;s note gives the advice as a headline with fix 1 on a white slip. It closes on a band reading &quot;ANSWERS AT STAKE&quot;, or &quot;ANSWERS STILL TO WIN&quot; in green when winning.</li><li>The main button reads &quot;Open my report&quot;. Under it, a link reads &quot;Get updates on your action plan&quot; and opens the report on the updates sign-up, with &quot;Coming soon. Get updates and be first in line.&quot; beneath.</li><li>The sign-off reads &quot;Investigator: Captain Sniff&quot;.</li><li>The footer sits in a pale teal band that matches the header, opening with the site logo. It holds &quot;Brand Sniff, by Brave New&quot;, why the reader got the email, &quot;Questions? Reply to this email.&quot;, a Privacy link and the report link. The Brave New wordmark is set as text, so it shows with images off.</li><li>The email works in dark mode, and the headline breaks by phrase on phones.</li><li>&quot;Captain Sniff is back from the hunt.&quot; opens the short report-ready email. New wording.</li></ul></div><aside class="viewer">
+  <div class="vbar"><div class="vtabs"><button class="vt on" data-i="0">Losing</button><button class="vt" data-i="1">Losing, dark</button><button class="vt" data-i="2">Never Named</button><button class="vt" data-i="3">Never Named, dark</button><button class="vt" data-i="4">Winning</button><button class="vt" data-i="5">Winning, dark</button></div>
+  <div class="dev"><button class="dv on" data-dev="d">Desktop</button><button class="dv" data-dev="p">Phone</button></div></div>
+  <div class="shot" data-i="0" data-d="email-losing-desktop-light" data-p="email-losing-phone-light"></div><div class="shot" data-i="1" data-d="email-losing-desktop-dark" data-p="email-losing-phone-dark"></div><div class="shot" data-i="2" data-d="email-never-desktop-light" data-p="email-never-phone-light"></div><div class="shot" data-i="3" data-d="email-never-desktop-dark" data-p="email-never-phone-dark"></div><div class="shot" data-i="4" data-d="email-winning-desktop-light" data-p="email-winning-phone-light"></div><div class="shot" data-i="5" data-d="email-winning-desktop-dark" data-p="email-winning-phone-dark"></div>
+  <div class="frame"><a class="full" target="_blank" title="Open full size"><img alt=""></a></div>
+  <p class="hint">Scroll inside the picture. Click it to open it full size.</p>
+</aside></div></main><script>
+document.querySelectorAll('.viewer').forEach(v=>{
+  const frame=v.querySelector('.frame'),img=frame.querySelector('img'),a=frame.querySelector('a');let i=0,dev=innerWidth<900?'p':'d';
+  const shots=[...v.querySelectorAll('.shot')];
+  function show(){const s=shots[i];let f=dev==='d'?s.dataset.d:s.dataset.p;
+    v.querySelector('[data-dev=d]').disabled=!s.dataset.d;v.querySelector('[data-dev=p]').disabled=!s.dataset.p;
+    if(!f){dev=s.dataset.d?'d':'p';f=dev==='d'?s.dataset.d:s.dataset.p}
+    v.querySelectorAll('.dv').forEach(b=>b.classList.toggle('on',b.dataset.dev===dev));
+    img.src='img/'+f+'.webp';a.href=img.src;frame.classList.toggle('phone',dev==='p');frame.scrollTop=0}
+  v.querySelectorAll('.vt').forEach(b=>b.onclick=()=>{i=+b.dataset.i;v.querySelectorAll('.vt').forEach(x=>x.classList.toggle('on',x===b));show()});
+  v.querySelectorAll('.dv').forEach(b=>b.onclick=()=>{dev=b.dataset.dev;show()});show()});
+document.querySelector('.burger')?.addEventListener('click',()=>document.querySelector('.side').classList.toggle('open'));
+</script></body></html>
