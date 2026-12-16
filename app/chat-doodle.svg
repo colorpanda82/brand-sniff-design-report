@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200" fill="none" stroke="#3B6E74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Chat-wallpaper doodles for the hero card (16 Dec): paw, bone, question mark, speech bubble, magnifier, sparkle, nose-sniff lines. -->
+  <g transform="translate(18 20)"><ellipse cx="12" cy="16" rx="7" ry="6"/><circle cx="3" cy="6" r="2.6"/><circle cx="9" cy="1.5" r="2.6"/><circle cx="16" cy="1.5" r="2.6"/><circle cx="22" cy="6" r="2.6"/></g>
+  <g transform="translate(120 16) rotate(-20)"><path d="M6 4a4 4 0 1 1 5 5l14 0a4 4 0 1 1 5-5a4 4 0 1 1-5 5"/><path d="M6 4a4 4 0 1 0 5 5"/></g>
+  <g transform="translate(160 70)"><path d="M0 6a8 8 0 1 1 10 8v5"/><circle cx="10" cy="25" r="0.8"/></g>
+  <g transform="translate(70 62)"><path d="M2 2h30a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H14l-8 7v-7H2a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z"/><path d="M8 11h20M8 16h12"/></g>
+  <g transform="translate(20 112)"><circle cx="10" cy="10" r="9"/><path d="M17 17l9 9"/></g>
+  <g transform="translate(112 128)"><path d="M10 0v8M10 12v8M0 10h8M12 10h8"/></g>
+  <g transform="translate(162 150) rotate(15)"><ellipse cx="12" cy="16" rx="7" ry="6"/><circle cx="3" cy="6" r="2.6"/><circle cx="9" cy="1.5" r="2.6"/><circle cx="16" cy="1.5" r="2.6"/><circle cx="22" cy="6" r="2.6"/></g>
+  <g transform="translate(60 160)"><path d="M0 4q6-6 12 0t12 0"/><path d="M4 12q6-6 12 0t12 0"/></g>
+  <g transform="translate(176 8)"><path d="M0 6a8 8 0 1 1 10 8v5"/><circle cx="10" cy="25" r="0.8"/></g>
+</svg>

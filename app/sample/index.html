@@ -1,0 +1,12 @@
+<!DOCTYPE html><meta charset="utf-8"><script>(()=>{const B="/brand-sniff-design-report/app",W="/brand-sniff-design-report/app/p/15/runs/45",IDS={"losing":1,"never":15,"winning":11};
+const q=new URLSearchParams(location.search),here=location.pathname.replace(/\/$/,'');
+if(q.get('plan')==='join'&&/\/p\/\d+$/.test(here)){location.replace(here+'/plan/'+location.hash);return}
+if(here===B+'/sample'){location.replace(B+'/p/'+(IDS[q.get('case')]||IDS.losing)+'/');return}
+const t0=Date.now(),of=window.fetch;
+window.fetch=function(u,o){const s=String(u&&u.url||u);if(/\/runs\/\d+\/status/.test(s)){const t=(Date.now()-t0)/1000,T=24;
+return Promise.resolve(new Response(JSON.stringify(t>11?{status:'done',done:T,total:T}:{status:'running',done:Math.min(T-1,Math.floor(t/11*T)),total:T}),{headers:{'content-type':'application/json'}}))}return of.apply(this,arguments)};
+document.addEventListener('submit',e=>{const f=e.target;if((f.method||'').toLowerCase()==='get')return;e.preventDefault();e.stopImmediatePropagation();
+if(f.classList.contains('start-form'))location.href=W+'/'},true);
+const fix=el=>{for(const a of['src','href','action']){const v=el.getAttribute&&el.getAttribute(a);if(v&&v[0]==='/'&&v[1]!=='/'&&!v.startsWith(B))el.setAttribute(a,B+v)}};
+new MutationObserver(ms=>{for(const m of ms){if(m.type==='attributes')fix(m.target);else m.addedNodes.forEach(n=>{if(n.nodeType===1){fix(n);n.querySelectorAll&&n.querySelectorAll('[src],[href],[action]').forEach(fix)}})}}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['src','href','action']});
+})()</script><meta http-equiv="refresh" content="0;url=/brand-sniff-design-report/app/p/1/">
